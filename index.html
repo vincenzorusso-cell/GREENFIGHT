@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Green Fight Kickboxing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variabili CSS per una gestione coerente dei colori e layout */
+        :root {
+            --bg-main: #f8fafc;
+            --primary: #064e3b; /* Verde scuro profondo */
+            --primary-light: #0f766e;
+            --accent: #10b981; /* Verde brillante per accenti e bottoni */
+            --accent-hover: #059669;
+            --text-main: #1e293b; /* Slate scuro per ottima leggibilità */
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
+            
+            /* Larghezza dello slot immagine */
+            --image-slot-width: 350px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Container per centrare il contenuto e renderlo elegante */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #022c22);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #a7f3d0;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- STILE NAVBAR CON DROPDOWN --- */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            padding: 0;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav a {
+            display: block;
+            color: var(--text-main);
+            padding: 20px 15px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Indicatore visivo freccia giù per il menù a tendina */
+        .dropbtn::after {
+            content: '▼';
+            font-size: 0.7rem;
+            margin-left: 6px;
+            vertical-align: middle;
+            opacity: 0.7;
+        }
+
+        /* Contenitore nascosto del dropdown */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--card-bg);
+            min-width: 220px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            border: 1px solid #f1f5f9;
+            z-index: 101;
+            overflow: hidden;
+            padding: 10px 0;
+            margin-top: -5px;
+        }
+
+        /* Mostra il sottomenù al passaggio del mouse */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: var(--text-main);
+            padding: 12px 20px;
+            font-weight: 400;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ecfdf5;
+            color: var(--primary);
+        }
+
+        main {
+            padding: 20px 0 60px 0;
+        }
+
+        /* Struttura delle sezioni con Flexbox */
+        section {
+            background: var(--card-bg);
+            padding: 40px;
+            margin: 30px auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #f1f5f9;
+            
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            flex-direction: row;
+        }
+
+        /* Classi di utilità per alternare l'ordine tra testo e immagine */
+        .img-left-order { flex-direction: row; }
+        .img-right-order { flex-direction: row-reverse; }
+
+        /* Colonna del contenuto testuale */
+        .section-content {
+            flex: 1;
+        }
+
+        /* Colonna dello slot immagine sticky */
+        .section-image-slot {
+            flex-basis: var(--image-slot-width);
+            flex-shrink: 0;
+            position: sticky;
+            top: 100px;
+        }
+
+        /* Stile per l'adattamento delle immagini inserite */
+        .section-image-slot img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            object-fit: cover;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        h3 {
+            color: var(--primary-light);
+            margin: 25px 0 15px 0;
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        ul:not(.nav-links) {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+
+        ul:not(.nav-links) li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        ul:not(.nav-links) li::before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* Tabelle */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        td {
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            background-color: #ecfdf5;
+            color: #065f46;
+            padding: 15px 20px;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            font-weight: 500;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Responsive Design per Smartphone e Tablet */
+        @media (max-width: 768px) {
+            header { padding: 40px 20px; }
+            header h1 { font-size: 2rem; }
+            
+            /* Navbar verticale semplificata su mobile */
+            .nav-container { padding: 0; }
+            nav ul {
+                flex-direction: column;
+                padding: 10px 0;
+            }
+            
+            nav a {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                text-align: center;
+            }
+
+            /* Disattivazione dropdown hover per i display touch */
+            .dropdown-content {
+                display: block;
+                position: static;
+                transform: none;
+                box-shadow: none;
+                border: none;
+                min-width: auto;
+                background-color: #f1f5f9;
+                border-radius: 4px;
+                margin: 5px 20px;
+                padding: 0;
+            }
+
+            .dropdown-content a {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+                text-align: center;
+            }
+
+            .dropbtn::after { content: ''; }
+
+            /* Layout verticale per le sezioni */
+            section { 
+                flex-direction: column !important;
+                padding: 25px; 
+                gap: 25px; 
+            }
+            
+            .section-image-slot {
+                flex-basis: auto;
+                width: 100%;
+                position: static;
+            }
+            
+            th, td { padding: 10px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Green Fight Kickboxing</h1>
+    <p>Sport • Benessere • Sostenibilità</p>
+</header>
+
+<nav>
+    <div class="nav-container">
+        <ul class="nav-links">
+            <li class="dropdown">
+                <a href="#home" class="dropbtn">Home</a>
+                <div class="dropdown-content">
+                    <a href="#chi-siamo">Chi Siamo</a>
+                    <a href="#business">Business Plan</a>
+                    <a href="#mercato">Analisi Mercato</a>
+                    <a href="#progetto">Gestione Progetto</a>
+                </div>
+            </li>
+            <li><a href="#corsi">Corsi</a></li>
+            <li><a href="#sicurezza">Sicurezza</a></li>
+            <li><a href="#contatti">Contatti</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <main>
+        <section id="home" class="img-left-order">
+            <div class="section-image-slot">
+                <img src="img/sez1.png" alt="Green Fight Kickboxing - Crescita e Sostenibilità">
+            </div>
+            <div class="section-content">
+                <h2>Mission</h2>
+                <p>Promuovere la pratica della kickboxing come attività sportiva sana, educativa e accessibile a tutti.</p>
+
+                <h2>Vision</h2>
+                <p>Diffondere i valori dello sport, del rispetto e di uno stile di vita sano riducendo l’impatto ambientale.</p>
+
+                <h2>Il Nostro Pitch</h2>
+                <p class="highlight">
+                    Green Fight Kickboxing unisce allenamento, educazione e sostenibilità.
+                    Lo sport diventa uno strumento di crescita personale.
+                </p>
+            </div>
+        </section>
+
+        <section id="chi-siamo" class="img-right-order">
+            <div class="section-image-slot">
+                <img src="img/sez2.png" alt="Green Fight Kickboxing - Il Nostro Team">
+            </div>
+            <div class="section-content">
+                <h2>Chi Siamo</h2>
+                <p><strong>Forma giuridica:</strong> Associazione Sportiva Dilettantistica (A.S.D.)</p>
+                <p><strong>Sede:</strong> Via dello Sport 10, Roma</p>
+
+                <h3>Organigramma</h3>
+                <ul>
+                    <li><strong>Presidente/Fondatore:</strong> Strategia e relazioni esterne</li>
+                    <li><strong>Direttore Técnico:</strong> Gestione corsi e preparazione atleti</li>
+                    <li><strong>Responsabile Amministrativo:</strong> Iscrizioni e contabilità</li>
+                    <li><strong>Responsabile Sostenibilità:</strong> Monitoraggio impatto ambientale</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="corsi" class="img-left-order">
+            <div class="section-image-slot">
+                <img src="img/sez3.png" alt="Green Fight Kickboxing - Corsi e Allenamento">
+            </div>
+            <div class="section-content">
+                <h2>I Nostri Corsi</h2>
+                <ul>
+                    <li>Kickboxing per ragazzi</li>
+                    <li>Kickboxing per adulti</li>
+                    <li>Preparazione atletica amatoriale</li>
+                </ul>
+
+                <p><strong>Prezzo abbonamento:</strong> 30€ al mese (360€ annui)</p>
+            </div>
+        </section>
+
+        <section id="business" class="img-right-order">
+            <div class="section-image-slot">
+                <img src="img/sez4.png" alt="Green Fight Kickboxing - Business Plan">
+            </div>
+            <div class="section-content">
+                <h2>Business Plan</h2>
+
+                <h3>Costi Fissi Annui</h3>
+                <ul>
+                    <li>Affitto palestra: 3.000 €</li>
+                    <li>Attrezzature: 1.500 €</li>
+                    <li>Assicurazioni: 500 €</li>
+                </ul>
+
+                <p><strong>Totale Costi Fissi:</strong> 5.000 €</p>
+
+                <h3>Ricavi Stimati</h3>
+                <p>20 iscritti × 360 € = <strong>7.200 €</strong></p>
+                <p>Costi variabili: 20 × 5 € = 100 €</p>
+
+                <p class="highlight">Risultato economico stimato: 2.100 €</p>
+
+                <h3>Punto di Pareggio (BEP)</h3>
+                <p>BEP = 5.000 / (360 - 5) ≈ <strong>15 iscritti</strong></p>
+            </div>
+        </section>
+
+        <section id="mercato" class="img-left-order">
+            <div class="section-image-slot">
+                <img src="img/sez5.png" alt="Green Fight Kickboxing - Analisi di Mercato">
+            </div>
+            <div class="section-content">
+                <h2>Analisi di Mercato</h2>
+
+                <p>Prezzo di equilibrio stimato: <strong>360 € annui</strong></p>
+                <p>Numero iscritti stimati in equilibrio: <strong>20 atleti</strong></p>
+
+                <h3>Rischi Principali</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rischio</th>
+                            <th>Probabilità</th>
+                            <th>Impatto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pochi iscritti</td>
+                            <td>Media</td>
+                            <td>Alta</td>
+                        </tr>
+                        <tr>
+                            <td>Infortuni</td>
+                            <td>Bassa</td>
+                            <td>Media</td>
+                        </tr>
+                        <tr>
+                            <td>Aumento costi gestione</td>
+                            <td>Media</td>
+                            <td>Media</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="progetto" class="img-right-order">
+            <div class="section-image-slot">
+                <img src="img/sez6.png" alt="Green Fight Kickboxing - Cronoprogramma Progetto">
+            </div>
+            <div class="section-content">
+                <h2>Gestione del Progetto (CPM)</h2>
+                <ul>
+                    <li>Costituzione ASD – 3 settimane</li>
+                    <li>Ricerca e affitto palestra – 4 settimane</li>
+                    <li>Acquisto attrezzature – 2 settimane</li>
+                    <li>Campagna marketing – 4 settimane</li>
+                </ul>
+
+                <p><strong>Durata totale progetto:</strong> 11 settimane</p>
+
+                <h3>Matrice delle Responsabilità (RAM)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Attività</th>
+                            <th>Presidente</th>
+                            <th>Istruttore</th>
+                            <th>Resp. Amm.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Costituzione ASD</td>
+                            <td><strong>R</strong></td>
+                            <td>I</td>
+                            <td>S</td>
+                        </tr>
+                        <tr>
+                            <td>Programmazione Corsi</td>
+                            <td>I</td>
+                            <td><strong>R</strong></td>
+                            <td>I</td>
+                        </tr>
+                        <tr>
+                            <td>Gestione Finanziaria</td>
+                            <td>S</td>
+                            <td>I</td>
+                            <td><strong>R</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="sicurezza" class="img-left-order">
+            <div class="section-image-slot">
+                <img src="img/sez7.png" alt="Green Fight Kickboxing - Attrezzature e Sicurezza">
+            </div>
+            <div class="section-content">
+                <h2>Sicurezza Prima di Tutto</h2>
+                <p>Nella nostra palestra l'incolumità e la salute degli atleti vengono prima di ogni cosa. Ci alleniamo per divertirci e stare in forma, riducendo al minimo i pericoli grazie a regole chiare, controllo costante e alle giuste protezioni.</p>
+
+                <h3>Cosa Usiamo per Proteggerci (I Dispositivi)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cosa Usiamo</th>
+                            <th>A Cosa Serve in parole semplici</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Paradenti</strong></td>
+                            <td>Protegge i denti, le labbra e la lingua da qualsiasi contatto involontario.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Guantoni Imbottiti</strong></td>
+                            <td>Ammortizzano l'impatto dei colpi, salvaguardando le tue mani e il tuo compagno.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Paratibie con parapiedi</strong></td>
+                            <td>Evitano fastidiosi lividi o forti colpi sulle gambe quando si provano i calci.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fasce per le mani</strong></td>
+                            <td>Tengono ben ferme le articolazioni del polso e delle dita sotto il guantone per evitare insaccature.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Casco (per lo sparring)</strong></td>
+                            <td>Utilizzato solo nelle simulazioni di combattimento più avanzate per proteggere il capo.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>I Rischi e Come li Evitiamo (Precauzioni Pratiche)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Possibile Rischio</th>
+                            <th>Cosa Facciamo per Evitarlo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Piccoli strappi o dolori muscolari</strong></td>
+                            <td>Iniziamo ogni lezione con 15 minuti obbligatori di riscaldamento e stretching guidato dall'istruttore.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Colpi troppo forti o incontrollati</strong></td>
+                            <td>L'istruttore supervisiona ogni coppia. È vietato fare i "focosi": ci si allena per imparare, non per farsi male.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Slogature o movimenti falsi (caviglie/ginocchia)</strong></td>
+                            <td>Insegniamo i movimenti partendo da zero e a rallentatore. Impariamo a ruotare correttamente i piedi per non sforzare le articolazioni.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Disidratazione o cali di pressione</strong></td>
+                            <td>Gestiamo l'allenamento a round con pause regolari per bere acqua. Ognuno è libero di fermarsi se si sente troppo stanco.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Graffi o escoriazioni involontarie</strong></td>
+                            <td>È obbligatorio avere le unghie corte e curate. Non si possono indossare anelli, catenine, orologi o orecchini durante il corso.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scivolamenti o infezioni della pelle</strong></td>
+                            <td>Ci alleniamo a piedi nudi sul Tatami (pavimento gommato). Il pavimento viene igienizzato con prodotti specifici alla fine di ogni singola lezione.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="contatti" class="img-right-order">
+            <div class="section-image-slot">
+                <img src="img/sez8.png" alt="Green Fight Kickboxing - Reception e Contatti">
+            </div>
+            <div class="section-content">
+                <h2>Contattaci</h2>
+                <p>Email: info@greenfightkickboxing.it</p>
+                <p>Telefono: 333 1234567</p>
+                <div style="margin-top: 20px;">
+                    <a href="#" class="btn">Iscriviti Ora</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer>
+    <p>© 2026 Green Fight Kickboxing - Tutti i diritti riservati</p>
+</footer>
+
+</body>
+</html>
